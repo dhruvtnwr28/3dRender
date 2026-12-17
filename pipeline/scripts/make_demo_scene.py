@@ -71,9 +71,9 @@ def galaxy(rng: np.random.Generator, n: int) -> GaussianCloud:
 
     # Background stars on a large shell.
     d = rng.normal(size=(n_stars, 3))
-    star_pos = d / np.linalg.norm(d, axis=1, keepdims=True) * rng.uniform(7, 11, (n_stars, 1))
+    star_pos = d / np.linalg.norm(d, axis=1, keepdims=True) * rng.uniform(16, 24, (n_stars, 1))
     star_rgb = np.clip(rng.uniform(0.75, 1.0, (n_stars, 3)) * np.array([0.95, 0.97, 1.0]), 0, 1)
-    star_scale = np.log(np.repeat(rng.uniform(0.008, 0.02, (n_stars, 1)), 3, 1))
+    star_scale = np.log(np.repeat(rng.uniform(0.02, 0.045, (n_stars, 1)), 3, 1))
     star_alpha = rng.uniform(0.5, 1.0, n_stars)
 
     pos = np.concatenate([arm_pos, core_pos, star_pos]).astype(np.float32)
