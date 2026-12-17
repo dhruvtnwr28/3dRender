@@ -1,0 +1,185 @@
+.gallery {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.gallery__head {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 13vw, 10.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.16em; /* room for the p's descender */
+  color: var(--paper);
+}
+
+.gallery__lede {
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.gallery__status {
+  max-width: 60ch;
+  padding: 2.5rem 0;
+  color: var(--muted);
+}
+
+.gallery__status code {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--paper);
+  font-size: var(--step--1);
+  overflow-x: auto;
+}
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 2.5rem 1.75rem;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene-card {
+  display: grid;
+  gap: 0.9rem;
+  text-decoration: none;
+  border-radius: var(--radius-print);
+}
+
+.scene-card:focus-visible {
+  outline-offset: 6px;
+}
+
+.scene-card__print {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-print);
+  background: var(--surface);
+}
+
+.scene-card__print img,
+.scene-card__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-card__img {
+  filter: saturate(0.55) brightness(0.86);
+}
+
+.scene-card__img--developed {
+  filter: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.scene-card__plate {
+  display: grid;
+  place-items: end start;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--line);
+  background: var(--surface);
+}
+
+.scene-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.scene-card__desc {
+  margin: -0.5rem 0 0;
+  max-width: 52ch;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 1.75rem;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+}
+
+.facts dt {
+  font-size: var(--step--2);
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+
+.facts dd.is-good {
+  color: var(--fixer);
+}
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(3rem, 8vw, 6rem);
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  counter-reset: step;
+}
+
+.how li {
+  counter-increment: step;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.how li::before {
+  content: counter(step);
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--line);
+}
+
+.how strong {
+  display: block;
+  margin: 0.4rem 0 0.2rem;
+  font-size: var(--step-0);
+  color: var(--paper);
+}

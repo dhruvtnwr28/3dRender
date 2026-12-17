@@ -1,0 +1,162 @@
+/*
+ * SplatScape — "darkroom" theme.
+ * Captures are developed from blurry frames into sharp scenes; the palette is
+ * the room you'd do that in: umber tray, photo-paper text, a safelight-amber
+ * accent reserved for progress and the active control, fixer-teal for good
+ * metrics. Motion is GSAP-only (no CSS transitions) — see src/animations.
+ */
+
+:root {
+  --tray: #1a1411;
+  --tray-deep: #120e0c;
+  --surface: #241b17;
+  --surface-raised: #2d221d;
+  --line: #3a2e28;
+  --paper: #efe7da;
+  --muted: #a39686;
+  --amber: #f0a04b;
+  --amber-ink: #2a1704;
+  --fixer: #6fb7a6;
+  --danger: #e86a5c;
+
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  /* Classical scale (Bringhurst): 12 14 16 18 21 24 36 48 60 72 */
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.3125rem;
+  --step-3: 1.5rem;
+  --step-4: 2.25rem;
+  --step-5: 3rem;
+
+  --radius-print: 4px;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --glass: rgb(26 20 17 / 0.78);
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--paper);
+  background: var(--tray);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- shared controls ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: var(--step--1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--surface-raised);
+}
+
+.btn--primary {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+
+.btn--primary:hover {
+  background: #f5b064;
+}
+
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn--danger {
+  color: var(--danger);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.field {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--tray-deep);
+}
+
+.field:focus-visible {
+  outline-offset: 0;
+}
