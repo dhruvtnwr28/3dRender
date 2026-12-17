@@ -1,0 +1,7 @@
+# Training stack (needs an NVIDIA GPU + CUDA). Install PyTorch FIRST for your
+# CUDA version, then this file — see README › Setup:
+#   pip install torch==2.1.2+cu118 torchvision==0.16.2+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
+-r requirements.txt
+nerfstudio==1.1.5
+gsplat==1.4.0          # exact version nerfstudio 1.1.5 expects
+tyro==0.8.14           # nerfstudio 1.1.5 predates tyro 0.9/1.x; newer majors are untested with it

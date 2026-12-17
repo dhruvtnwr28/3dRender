@@ -1,0 +1,8 @@
+# Google Colab / Kaggle (T4 16 GB). Colab's apt COLMAP has no CUDA, and
+# 15k iterations keeps a run inside a free session.
+poses:
+  gpu: false
+train:
+  iterations: 15000
+  stop_split_at: 10000
+  vis: tensorboard

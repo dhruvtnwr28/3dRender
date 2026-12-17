@@ -1,0 +1,7 @@
+# Core pipeline deps — enough for frame extraction, .ply → .spz export,
+# the demo scene, scene sync and the tests. No GPU needed.
+# Python 3.10–3.12 (numpy 1.26 has no 3.13 wheels; nerfstudio targets ≤3.12).
+numpy==1.26.4
+opencv-python-headless==4.10.0.84   # same pin as nerfstudio 1.1.5 → no cv2 clash
+PyYAML==6.0.2
+rich==13.9.4

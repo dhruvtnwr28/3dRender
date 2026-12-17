@@ -1,0 +1,87 @@
+# SplatScape pipeline — default configuration.
+#
+# Every value here can be overridden without editing this file:
+#   python run.py --video in.mp4 --name lab1 --preset fast
+#   python run.py --video in.mp4 --name lab1 --set train.iterations=7000
+#
+# Relative paths are resolved against the repository root (the folder that
+# contains pipeline/ and web/), so the CLI works from any working directory.
+
+paths:
+  results: results                         # one sub-folder per scene
+  web_scenes: web/public/scenes            # where publish copies .spz + thumbnails
+  manifest: web/public/scenes/scenes.json  # gallery manifest the web app reads
+
+frames:
+  # How densely to sample the video. fps is picked automatically so the
+  # frame count lands near the middle of target_frames, then clamped to
+  # [min_fps, max_fps]. 2–3 fps is a good default for slow handheld capture.
+  min_fps: 2.0
+  max_fps: 3.0
+  target_frames: [150, 300]
+  # Extract oversample × fps frames and keep the sharpest frame from each
+  # window. Cheap and very effective against motion blur.
+  oversample: 2
+  # Long-side resolution cap. 3DGS on 4K frames is slow and needs a lot of
+  # VRAM without improving phone captures much.
+  max_resolution: 1600
+  jpeg_quality: 95
+  blur:
+    enabled: true
+    # relative: drop frames whose sharpness < relative_factor × median sharpness
+    # absolute: drop frames whose Laplacian variance < absolute_threshold
+    method: relative
+    relative_factor: 0.35
+    absolute_threshold: 100.0
+    # Never throw away more than this fraction of frames; if the filter wants
+    # to, we keep the sharpest ones and warn that the capture is very blurry.
+    max_drop_ratio: 0.5
+  # When the input is an image folder (datasets like Mip-NeRF 360), frames
+  # are usually curated already, so blur filtering is off by default.
+  filter_image_inputs: false
+
+poses:
+  backend: colmap          # colmap | mast3r (mast3r is a stub — see ROADMAP.md)
+  matching: sequential     # sequential suits video; exhaustive for unordered photos
+  sfm_tool: colmap         # colmap | hloc (hloc needs extra install)
+  gpu: true                # COLMAP SIFT on GPU; set false on Colab's apt COLMAP
+  num_downscales: 2
+  min_registered_ratio: 0.7
+  extra_args: []
+
+train:
+  backend: nerfstudio      # nerfstudio (gsplat direct is a planned backend)
+  method: splatfacto       # splatfacto | splatfacto-big
+  iterations: 30000
+  sh_degree: 3
+  densify_grad_thresh: 0.0008
+  cull_alpha_thresh: 0.1
+  stop_split_at: 15000
+  # Every Nth image is held out for evaluation (the Mip-NeRF 360 convention).
+  eval_interval: 8
+  cache_images: gpu        # gpu | cpu  (cpu if you run out of VRAM)
+  vis: tensorboard         # tensorboard (headless) | viewer (live web viewer)
+  extra_args: []
+
+evaluate:
+  enabled: true
+
+export:
+  format: spz
+  # Lower SH degree = much smaller files but flatter, view-independent colour.
+  # 3 → 48 floats/splat of colour, 0 → 3. Useful knob for mobile.
+  max_sh_degree: 3
+  # Splats this transparent are invisible; dropping them is free compression.
+  prune_min_opacity: 0.004
+  keep_ply: true
+
+publish:
+  enabled: true
+  copy_to_web: true
+  # Nerfstudio exports with Z up; Three.js is Y up. Euler XYZ in degrees,
+  # stored in scenes.json and applied by the viewer.
+  rotation: [-90.0, 0.0, 0.0]
+  # Set this when splats are hosted elsewhere (R2 / Hugging Face / Releases),
+  # e.g. "https://pub-xxxx.r2.dev/scenes". The manifest URL becomes
+  # <base_url>/<name>/<name>.spz and you upload the file yourself.
+  base_url: null

@@ -1,0 +1,9 @@
+# Quick preview: ~5–10 min on a mid-range GPU. Good for checking a capture
+# before committing to a full 30k-iteration run.
+frames:
+  target_frames: [100, 160]
+train:
+  iterations: 7000
+  stop_split_at: 4000
+export:
+  max_sh_degree: 1

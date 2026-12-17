@@ -1,0 +1,6 @@
+# For 6–8 GB GPUs: keep images in CPU RAM, smaller frames, fewer Gaussians.
+frames:
+  max_resolution: 1280
+train:
+  cache_images: cpu
+  densify_grad_thresh: 0.0012
