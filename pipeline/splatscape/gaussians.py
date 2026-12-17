@@ -62,7 +62,7 @@ class GaussianCloud:
             raise PlyError(f"Unsupported number of SH coefficients per channel: {k}")
         return DEGREE_FOR_REST[k]
 
-    def subset(self, mask: np.ndarray) -> "GaussianCloud":
+    def subset(self, mask: np.ndarray) -> GaussianCloud:
         return GaussianCloud(
             positions=self.positions[mask],
             scales=self.scales[mask],
@@ -72,7 +72,7 @@ class GaussianCloud:
             sh_rest=self.sh_rest[mask],
         )
 
-    def with_max_sh_degree(self, degree: int) -> "GaussianCloud":
+    def with_max_sh_degree(self, degree: int) -> GaussianCloud:
         degree = max(0, min(degree, self.sh_degree))
         k = SH_REST_PER_DEGREE[degree]
         return GaussianCloud(

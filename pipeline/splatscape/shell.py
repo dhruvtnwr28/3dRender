@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 import shlex
 import shutil
@@ -9,6 +10,7 @@ import subprocess
 import time
 from collections import deque
 from pathlib import Path
+from typing import cast
 
 from .errors import CommandError, ToolMissingError
 from .log import console
@@ -90,10 +92,11 @@ def run(
             stderr=subprocess.STDOUT,
         )
         assert proc.stdout is not None
+        stream = cast(io.BufferedReader, proc.stdout)  # unbuffered-ish reads keep the live status responsive
         buf = b""
         # Progress bars (tqdm/rich) redraw with \r, so split on both \r and \n.
         while True:
-            chunk = proc.stdout.read1(4096) if hasattr(proc.stdout, "read1") else proc.stdout.read(4096)  # type: ignore[attr-defined]
+            chunk = stream.read1(4096)
             if not chunk:
                 break
             log.write(chunk)

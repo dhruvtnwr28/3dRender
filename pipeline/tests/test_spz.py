@@ -5,12 +5,11 @@ import struct
 from pathlib import Path
 
 import numpy as np
+from conftest import make_cloud
 
 from splatscape.gaussians import GaussianCloud, read_gaussian_ply, write_gaussian_ply
 from splatscape.spz import _pack_rotations, _unpack_rotations, decode_spz, encode_spz
 from splatscape.stages.export import compress_cloud, ply_to_spz
-
-from conftest import make_cloud
 
 
 def _unit(q: np.ndarray) -> np.ndarray:

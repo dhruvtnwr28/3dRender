@@ -238,4 +238,5 @@ def load_config(
         data = _deep_merge(data, _read_yaml(preset_path))
     for expr in overrides or []:
         _apply_override(data, expr)
-    return _build(Config, data, "")
+    config: Config = _build(Config, data, "")
+    return config

@@ -107,8 +107,8 @@ def select_frames(scores: list[float], window: int, blur: BlurConfig, max_frames
         if len(candidates) - len(sharp) > max_drop:
             over_filtered = True
             keep_n = len(candidates) - max_drop
-            best = sorted(candidates, key=lambda i: scores[i], reverse=True)[:keep_n]
-            sharp = sorted(best)
+            sharpest = sorted(candidates, key=lambda i: scores[i], reverse=True)[:keep_n]
+            sharp = sorted(sharpest)
         for i in candidates:
             if i not in sharp:
                 reasons[i] = "blurry"
